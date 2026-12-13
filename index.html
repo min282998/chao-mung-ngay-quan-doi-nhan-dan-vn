@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chào mừng ngày Quân đội Nhân dân Việt Nam</title>
+    <meta name="theme-color" content="#121715">
+    <meta name="description" content="Trang tư liệu kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026): biên niên sử, ảnh tư liệu, phim tài liệu và quân nhạc.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chào mừng ngày Quân đội Nhân dân Việt Nam">
+    <meta property="og:title" content="Chào mừng ngày Quân đội Nhân dân Việt Nam">
+    <meta property="og:description" content="Biên niên sử, ảnh tư liệu, phim tài liệu và quân nhạc kỷ niệm 82 năm Ngày thành lập QĐND Việt Nam (22/12/1944 – 22/12/2026).">
+    <meta property="og:image" content="https://min282998.github.io/chao-mung-ngay-quan-doi-nhan-dan-vn/giap-duyet-binh-1945.jpg">
+    <meta property="og:url" content="https://min282998.github.io/chao-mung-ngay-quan-doi-nhan-dan-vn/">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Tailwind CSS CDN cho bố cục đáp ứng -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1435,7 +1444,7 @@
 
         function playActiveYoutube() {
             const v = youtubeEmbedItems[activeYoutubeIdx] || youtubeEmbedItems[0];
-            if (window.location.protocol === 'file:') {
+            if (window.location.protocol === 'file:' || isInAppBrowser()) {
                 window.open(youtubeWatchUrl(v), '_blank', 'noopener');
                 return;
             }
@@ -1445,7 +1454,7 @@
 
         function selectYoutubeVideo(idx) {
             activeYoutubeIdx = idx;
-            if (window.location.protocol === 'file:') {
+            if (window.location.protocol === 'file:' || isInAppBrowser()) {
                 youtubeStageMode = 'poster';
             } else {
                 youtubeStageMode = 'iframe';
@@ -1561,7 +1570,7 @@
                         if (audioStatus) audioStatus.textContent = '✓ Bản thu đã sẵn sàng.';
                     });
                     audEl.addEventListener('error', () => {
-                        if (audioStatus) audioStatus.textContent = 'Không tải được bản thu này.';
+                        if (audioStatus) audioStatus.textContent = 'Trình duyệt không hỗ trợ định dạng này (thường gặp trên iPhone/Zalo iOS) — hãy nghe bản MP3 “Hát mãi khúc quân hành”.';
                     });
                 }
             }
@@ -1803,6 +1812,12 @@
            ===================================================================== */
         function prefersReducedMotion() {
             return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        // Trình duyệt trong app (Zalo, Facebook...) thường chặn iframe YouTube:
+        // khi đó mở thẳng video trên YouTube để không bị khung đen / lỗi phát.
+        function isInAppBrowser() {
+            return /Zalo|FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent);
         }
 
         function initHeroEntrance() {
