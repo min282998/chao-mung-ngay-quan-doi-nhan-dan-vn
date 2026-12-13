@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chào mừng ngày Quân đội Nhân dân Việt Nam</title>
+
+    <!-- Tailwind CSS CDN cho bố cục đáp ứng -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phông chữ biên tập bảo tàng & báo chí chính luận (có fallback an toàn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F3EC',
+                        paperWarm: '#EFE9DC',
+                        paperAlt: '#E7E0D0',
+                        ink: '#121715',
+                        inkMuted: '#46504B',
+                        crimson: '#A61C1C',
+                        crimsonDark: '#7C1212',
+                        brass: '#B8860B',
+                        brassLight: '#D4A42A',
+                        borderStone: '#D5CEC0',
+                        archiveDark: '#121715',
+                        archivePanel: '#1B221F'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+
+        body {
+            background-color: #F6F3EC;
+            background-image: url("trong-dong-ngoc-lu.svg");
+            background-repeat: repeat;
+            background-size: 1200px 1200px;
+            color: #121715;
+            overflow-x: hidden;
+        }
+
+        .lac-bg-warm {
+            background-color: #EFE9DC;
+            background-image: url("trong-dong-ngoc-lu.svg");
+            background-repeat: repeat;
+            background-size: 1100px 1100px;
+        }
+
+        .lac-bg-dark {
+            background-color: #121715;
+            background-image: url("trong-dong-ngoc-lu-toi.svg");
+            background-repeat: repeat;
+            background-size: 1000px 1000px;
+        }
+
+        .editorial-rule-top {
+            border-top: 3px solid #121715;
+        }
+
+        .photo-frame {
+            background-color: #E7E0D0;
+            border: 1px solid #D5CEC0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Phông tư liệu lưu trữ hiển thị an toàn khi ảnh ngoài bị chặn hoặc lỗi tải */
+        .archive-card-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem;
+            background: linear-gradient(145deg, #EAE3D2 0%, #D9CFBA 100%);
+            color: #121715;
+            border: 1px dashed #B8860B;
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .live-dot {
+            animation: pulseSlow 2s infinite;
+        }
+
+        /* =================================================================
+           NÂNG CẤP TRẢI NGHIỆM: CHUYỂN ĐỘNG MƯỢT, CHIỀU SÂU & TƯƠNG TÁC
+           ================================================================= */
+        :root {
+            --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+            --dur-fast: 180ms;
+            --dur-base: 320ms;
+            --shadow-lift: 0 24px 48px -28px rgba(18, 23, 21, 0.5);
+        }
+
+        html { scroll-padding-top: 6.5rem; }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #A61C1C;
+            outline-offset: 2px;
+        }
+
+        /* Thanh tiến trình đọc + nút lên đầu trang */
+        #readProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 60;
+            pointer-events: none;
+            background: linear-gradient(90deg, #A61C1C 0%, #B8860B 100%);
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+        }
+
+        #backToTop {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 45;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px) scale(0.94);
+            transition: opacity var(--dur-base) var(--ease-soft), transform var(--dur-base) var(--ease-soft);
+        }
+
+        #backToTop.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: none;
+        }
+
+        /* Header khi cuộn + gạch chân link điều hướng */
+        #topHeader {
+            transition: box-shadow var(--dur-base) var(--ease-soft), background-color var(--dur-base) var(--ease-soft);
+        }
+
+        #topHeader.is-scrolled {
+            background-color: rgba(246, 243, 236, 0.92);
+            box-shadow: 0 14px 34px -22px rgba(18, 23, 21, 0.55);
+        }
+
+        #topHeader nav a:not(:last-child) { position: relative; }
+
+        #topHeader nav a:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -5px;
+            height: 1.5px;
+            background: #A61C1C;
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            transition: transform var(--dur-base) var(--ease-soft);
+        }
+
+        #topHeader nav a:not(:last-child):hover::after { transform: scaleX(1); }
+
+        /* Ánh sáng nền mềm cho phần mở đầu */
+        #tong-quan { position: relative; }
+        #tong-quan::before {
+            content: "";
+            position: absolute;
+            top: -18%;
+            right: -8%;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(closest-side, rgba(184, 134, 11, 0.16), transparent 70%);
+            pointer-events: none;
+        }
+        #tong-quan > div { position: relative; }
+
+        /* Huy hiệu 22/12: viền nhịp thở */
+        .brand-mark { position: relative; }
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border: 1px solid rgba(184, 134, 11, 0.5);
+            opacity: 0;
+            animation: brandPulse 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes brandPulse {
+            0%, 100% { opacity: 0; transform: scale(0.96); }
+            50% { opacity: 0.75; transform: scale(1); }
+        }
+
+        /* Hiệu ứng xuất hiện khi cuộn */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0);
+            transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+        /* Hero vào trang */
+        .hero-enter {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: heroUp 0.9s var(--ease-soft) forwards;
+            animation-delay: var(--enter-delay, 0ms);
+        }
+        @keyframes heroUp { to { opacity: 1; transform: none; } }
+
+        /* Thẻ nâng nhẹ + spotlight theo con trỏ */
+        .lift-card {
+            transition: transform var(--dur-base) var(--ease-soft), box-shadow var(--dur-base) var(--ease-soft), border-color var(--dur-base) var(--ease-soft);
+        }
+        .lift-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lift);
+        }
+
+        .spotlight-card { position: relative; overflow: hidden; }
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 134, 11, 0.16), transparent 72%);
+            transition: opacity var(--dur-base) var(--ease-soft);
+        }
+        .spotlight-card:hover::before { opacity: 1; }
+        .spotlight-card > * { position: relative; z-index: 1; }
+
+        /* Nút bấm nhấc nhẹ */
+        .btn-motion {
+            transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-fast) var(--ease-soft), background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+        }
+        .btn-motion:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -16px rgba(18, 23, 21, 0.55);
+        }
+        .btn-motion:active { transform: translateY(0) scale(0.99); }
+
+        /* Biên niên sử: nội dung mới trượt vào */
+        #chronologyContent > * { animation: panelIn 0.55s var(--ease-soft) both; }
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: none; }
+        }
+        .chrono-btn { transition: background-color var(--dur-base) var(--ease-soft), color var(--dur-base) var(--ease-soft); }
+
+        /* Ảnh tư liệu zoom nhẹ khi rê */
+        .photo-frame img {
+            transition: transform 0.6s var(--ease-soft), filter 0.6s var(--ease-soft);
+        }
+        .photo-frame:hover img { transform: scale(1.035); }
+
+        /* Lightbox mượt */
+        #photoLightbox { opacity: 0; transition: opacity 0.28s ease; }
+        #photoLightbox.is-open { opacity: 1; }
+        #photoLightbox > div {
+            transform: translateY(14px) scale(0.97);
+            transition: transform 0.35s var(--ease-soft);
+        }
+        #photoLightbox.is-open > div { transform: none; }
+
+        /* Toast mượt */
+        #toastBanner {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-soft);
+        }
+        #toastBanner.is-visible { opacity: 1; transform: none; }
+
+        /* Tôn trọng lựa chọn giảm chuyển động */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal, .hero-enter { opacity: 1 !important; transform: none !important; }
+        }
+
+        /* =================================================================
+           LỚP HOÀN THIỆN CAO CẤP: GRAIN, CHƯƠNG MỤC, MARQUEE, TILT, MAGNETIC
+           ================================================================= */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #B8A888 #EFE9DC;
+        }
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar { width: 10px; height: 10px; }
+            ::-webkit-scrollbar-track { background: #EFE9DC; }
+            ::-webkit-scrollbar-thumb { background: #B8A888; border: 2px solid #EFE9DC; }
+            ::-webkit-scrollbar-thumb:hover { background: #A61C1C; }
+        }
+
+        /* Lớp hạt giấy (grain) */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            pointer-events: none;
+            opacity: 0.035;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+        }
+
+        /* Điều hướng chương bên phải */
+        #chapterNav {
+            position: fixed;
+            right: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 40;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.15rem;
+        }
+        @media (min-width: 1400px) and (min-height: 620px) {
+            #chapterNav { display: flex; }
+        }
+        .chapter-dot {
+            position: relative;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            border: 1.5px solid #7E7466;
+            background: transparent;
+            transition: transform 0.35s var(--ease-soft), background-color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft);
+        }
+        .chapter-dot::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 150%;
+            top: 50%;
+            transform: translate(6px, -50%);
+            padding: 0.3rem 0.6rem;
+            background: #121715;
+            color: #F6F3EC;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s var(--ease-soft);
+        }
+        .chapter-dot:hover::after,
+        .chapter-dot:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+        .chapter-dot:hover { transform: scale(1.25); border-color: #A61C1C; }
+        .chapter-dot.is-active {
+            background: #A61C1C;
+            border-color: #A61C1C;
+            transform: scale(1.35);
+            box-shadow: 0 0 0 4px rgba(166, 28, 28, 0.14);
+        }
+
+        /* Dải marquee khẩu hiệu */
+        .marquee-band { overflow: hidden; }
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: marqueeScroll 36s linear infinite;
+        }
+        .marquee-band:hover .marquee-track { animation-play-state: paused; }
+        .marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            padding-right: 2.5rem;
+            flex-shrink: 0;
+        }
+        @keyframes marqueeScroll {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* Thẻ nghiêng 3D theo con trỏ */
+        .tilt-card { will-change: transform; }
+
+        /* Nút từ tính */
+        .magnetic { will-change: transform; }
+
+        /* Hiệu ứng ánh sáng quét qua nút CTA */
+        .sheen-btn { position: relative; overflow: hidden; isolation: isolate; }
+        .sheen-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -70%;
+            width: 45%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.65s var(--ease-soft);
+            pointer-events: none;
+        }
+        .sheen-btn:hover::after { left: 125%; }
+
+        /* View transition cho panel biên niên sử */
+        ::view-transition-old(chrono-panel) { animation: vtOut 0.22s ease both; }
+        ::view-transition-new(chrono-panel) { animation: vtIn 0.4s var(--ease-soft) both; }
+        @keyframes vtOut { to { opacity: 0; transform: translateY(-8px); } }
+        @keyframes vtIn { from { opacity: 0; transform: translateY(14px); } }
+        #chronologyContent.vt-active > * { animation: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track { animation: none; }
+        }
+
+        /* Tối ưu hiển thị khi in ấn trang web */
+        @media print {
+            body {
+                background-color: #FFFFFF !important;
+                background-image: none !important;
+                color: #121715 !important;
+            }
+            .lac-bg-warm,
+            .lac-bg-dark {
+                background-color: #FFFFFF !important;
+                background-image: none !important;
+                color: #121715 !important;
+            }
+            header.sticky {
+                position: static !important;
+                background: #FFFFFF !important;
+            }
+            #toastBanner,
+            #photoLightbox,
+            #readProgress,
+            #chapterNav,
+            .grain,
+            button,
+            a[href^="#"] {
+                display: none !important;
+            }
+            .print-banner {
+                border-bottom: 2px solid #121715 !important;
+                background: #FFFFFF !important;
+                color: #121715 !important;
+            }
+            .reveal,
+            .hero-enter {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson selection:text-white">
+
+    <div id="readProgress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <nav id="chapterNav" aria-label="Điều hướng nhanh"></nav>
+
+    <!-- ==================== THANH THÔNG BÁO & ĐƠN VỊ THỰC HIỆN TRÊN CÙNG ==================== -->
+    <div class="print-banner bg-ink text-paper text-xs border-b border-brass/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-crimson live-dot"></span>
+                <span class="font-mono tracking-wider uppercase text-[11px] text-brassLight">
+                    Hồ sơ kỷ niệm 22/12 • 82 năm QĐND Việt Nam (1944 – 2026) &amp; 37 năm Ngày hội Quốc phòng toàn dân
+                </span>
+            </div>
+            <div class="font-mono text-[11px] text-stone-300">
+                “TRUNG VỚI ĐẢNG, HIẾU VỚI DÂN”
+            </div>
+        </div>
+        <div class="bg-paperWarm text-ink border-t border-borderStone">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 bg-crimson text-white font-mono text-[11px] font-semibold uppercase tracking-wider">
+                        Chi đoàn 12A1
+                    </span>
+                    <span class="font-semibold text-ink">
+                        Thực hiện: <span class="text-crimson font-bold">Võ Thành Hải</span> &amp; <span class="text-crimson font-bold">Trần Nhật Quân</span>
+                    </span>
+                </div>
+                <div class="font-mono text-[11px] text-inkMuted">
+                    Sản phẩm tuyên truyền chào mừng 22/12
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG CHÍNH ==================== -->
+    <header id="topHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#tong-quan" class="flex items-center gap-3 group min-w-0">
+                    <div class="brand-mark w-10 h-10 bg-crimson text-white flex items-center justify-center font-serif font-bold text-lg border border-brass/60 flex-shrink-0">
+                        22/12
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <span class="block font-serif font-bold text-sm sm:text-base md:text-lg tracking-tight text-ink group-hover:text-crimson transition-colors truncate">
+                            Quân Đội Nhân Dân Việt Nam
+                        </span>
+                        <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-inkMuted truncate">
+                            1944 – 2026 • Quốc Phòng Toàn Dân
+                        </span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
+                    <a href="#lich-su" class="hover:text-crimson transition-colors">Biên Niên Sử</a>
+                    <a href="#trien-lam-anh" class="hover:text-crimson transition-colors">Tư Liệu Ảnh</a>
+                    <a href="#rap-youtube" class="hover:text-crimson transition-colors">Phòng Chiếu Tư Liệu</a>
+                    <a href="#phong-quan-nhac" class="hover:text-crimson transition-colors">Quân Nhạc</a>
+                    <a href="#so-tri-an" class="sheen-btn px-4 py-2 bg-ink text-paper hover:bg-crimson transition-colors text-xs uppercase tracking-wider font-semibold">
+                        Sổ Tri Ân
+                    </a>
+                </nav>
+
+                <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-2 text-ink hover:text-crimson" aria-label="Mở danh mục">
+                    <span class="font-mono text-xs uppercase border border-borderStone px-2.5 py-1.5 bg-paperWarm">Mục lục</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileNav" class="hidden lg:hidden bg-paper border-t border-borderStone px-4 py-4 space-y-2">
+            <a href="#lich-su" onclick="toggleMobileNav()" class="block py-2 text-sm font-medium text-ink hover:text-crimson border-b border-borderStone/60">01. Biên Niên Sử 1944 – 2026</a>
+            <a href="#trien-lam-anh" onclick="toggleMobileNav()" class="block py-2 text-sm font-medium text-ink hover:text-crimson border-b border-borderStone/60">02. Triển Lãm Tư Liệu Ảnh</a>
+            <a href="#rap-youtube" onclick="toggleMobileNav()" class="block py-2 text-sm font-medium text-ink hover:text-crimson border-b border-borderStone/60">03. Phòng Chiếu Tư Liệu Điện Ảnh</a>
+            <a href="#phong-quan-nhac" onclick="toggleMobileNav()" class="block py-2 text-sm font-medium text-ink hover:text-crimson border-b border-borderStone/60">04. Quân Nhạc &amp; Kèn Trống</a>
+            <a href="#so-tri-an" onclick="toggleMobileNav()" class="block py-2.5 mt-2 text-center bg-crimson text-white text-sm font-semibold">Gửi Lời Tri Ân</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="tong-quan" class="pt-10 pb-16 md:pt-14 md:pb-20 border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 editorial-rule-top pt-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-paperAlt border border-borderStone font-mono text-xs text-crimson font-medium">
+                        <span>22/12/1944 – 22/12/2026</span>
+                        <span>•</span>
+                        <span>82 NĂM XÂY DỰNG &amp; TRƯỞNG THÀNH</span>
+                    </div>
+
+                    <h1 class="font-serif font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.14] text-ink tracking-tight">
+                        82 Năm Quân Đội Nhân Dân Việt Nam: <span class="text-crimson">Bản Lĩnh, Truyền Thống &amp; Khát Vọng Hòa Bình</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
+                        Trang tư liệu lịch sử và lưu trữ đa phương tiện kỷ niệm <strong>82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026)</strong> và <strong>Ngày hội Quốc phòng toàn dân</strong>: biên niên sử qua các chặng đường, kho ảnh tư liệu, phòng chiếu phim tài liệu, quân nhạc và sổ tri ân gửi tới cán bộ, chiến sĩ.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#rap-youtube" class="sheen-btn inline-flex items-center gap-2 px-6 py-3 bg-crimson hover:bg-crimsonDark text-white text-sm font-semibold tracking-wide transition-colors">
+                            <span>Mở Phòng Chiếu Tư Liệu</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#phong-quan-nhac" class="inline-flex items-center gap-2 px-6 py-3 bg-paperWarm hover:bg-ink hover:text-paper text-ink border border-ink text-sm font-semibold tracking-wide transition-colors">
+                            <span>Nghe Quân Nhạc</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderStone">
+                        <div>
+                            <div class="font-serif font-bold text-2xl sm:text-3xl text-ink">22/12/1944</div>
+                            <div class="text-xs text-inkMuted mt-0.5">Rừng Trần Hưng Đạo, Cao Bằng</div>
+                        </div>
+                        <div>
+                            <div class="font-serif font-bold text-2xl sm:text-3xl text-crimson"><span data-counter="34">34</span> Chiến Sĩ</div>
+                            <div class="text-xs text-inkMuted mt-0.5">Đội VNTTGPQ đầu tiên</div>
+                        </div>
+                        <div>
+                            <div class="font-serif font-bold text-2xl sm:text-3xl text-ink"><span data-counter="82">82</span> Năm</div>
+                            <div class="text-xs text-inkMuted mt-0.5">Xây dựng &amp; trưởng thành</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <figure class="bg-white p-3 sm:p-4 border border-borderStone shadow-sm">
+                        <div class="photo-frame aspect-[4/3]">
+                            <img
+                                id="heroHistoryImg"
+                                src="vo-nguyen-giap-1944.jpg"
+                                alt="Đại tướng Võ Nguyên Giáp cùng lực lượng Việt Minh năm 1944"
+                                onerror="handleSafeImageError(this, 'HỒ SƠ #01 • 22/12/1944', 'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân', 'Rừng Trần Hưng Đạo, Cao Bằng — 34 chiến sĩ đầu tiên')"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <figcaption class="pt-3 pb-1 px-1">
+                            <div class="font-mono text-[11px] text-crimson uppercase font-semibold">
+                                Hồ sơ ảnh số #01 • Tư liệu lịch sử 22/12/1944
+                            </div>
+                            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
+                                <strong>Đội Việt Nam Tuyên truyền Giải phóng quân</strong> ra đời ngày 22/12/1944 tại khu rừng Trần Hưng Đạo (Nguyên Bình, Cao Bằng), đặt nền móng cho Quân đội Nhân dân Việt Nam.
+                            </p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DẢI KHẨU HIỆU CHUYỂN ĐỘNG ==================== -->
+    <div class="marquee-band bg-ink text-paper border-y border-brass/40" aria-hidden="true">
+        <div class="marquee-track py-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em]">
+            <div class="marquee-group">
+                <span>Trung với Đảng</span><span class="text-brassLight">✦</span>
+                <span>Hiếu với dân</span><span class="text-brassLight">✦</span>
+                <span>Nhiệm vụ nào cũng hoàn thành</span><span class="text-brassLight">✦</span>
+                <span>Khó khăn nào cũng vượt qua</span><span class="text-brassLight">✦</span>
+                <span>Kẻ thù nào cũng đánh thắng</span><span class="text-brassLight">✦</span>
+                <span>Quyết chiến quyết thắng</span><span class="text-brassLight">✦</span>
+            </div>
+            <div class="marquee-group">
+                <span>Trung với Đảng</span><span class="text-brassLight">✦</span>
+                <span>Hiếu với dân</span><span class="text-brassLight">✦</span>
+                <span>Nhiệm vụ nào cũng hoàn thành</span><span class="text-brassLight">✦</span>
+                <span>Khó khăn nào cũng vượt qua</span><span class="text-brassLight">✦</span>
+                <span>Kẻ thù nào cũng đánh thắng</span><span class="text-brassLight">✦</span>
+                <span>Quyết chiến quyết thắng</span><span class="text-brassLight">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 01. BIÊN NIÊN SỬ LỊCH SỬ (1944 – 2026) ==================== -->
+    <section id="lich-su" class="py-16 md:py-20 lac-bg-warm border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">01 / Biên Niên Sử Lịch Sử</span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-2">
+                    Từ Rừng Trần Hưng Đạo Đến Vững Mạnh Thời Kỳ Mới
+                </h2>
+                <p class="text-inkMuted text-base mt-2.5">
+                    Chọn từng giai đoạn lịch sử dưới đây để xem hồ sơ tư liệu và các dấu mốc tiêu biểu của Quân đội Nhân dân Việt Nam.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 border border-borderStone bg-white mb-8" id="chronoTabs">
+                <button type="button" onclick="setChronology(0)" class="chrono-btn text-left p-4 sm:p-5 border-b lg:border-b-0 border-r border-borderStone transition-colors bg-ink text-paper">
+                    <span class="block font-mono text-xs text-brassLight">1944 – 1945</span>
+                    <span class="block font-serif font-bold text-base sm:text-lg mt-1">Thành Lập &amp; Tháng Tám</span>
+                    <span class="block text-xs opacity-80 mt-0.5">34 chiến sĩ • Cách mạng Tháng Tám</span>
+                </button>
+                <button type="button" onclick="setChronology(1)" class="chrono-btn text-left p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-borderStone transition-colors hover:bg-paperAlt text-ink">
+                    <span class="block font-mono text-xs text-crimson">1946 – 1954</span>
+                    <span class="block font-serif font-bold text-base sm:text-lg mt-1">Kháng Chiến Chống Pháp</span>
+                    <span class="block text-xs text-inkMuted mt-0.5">Việt Bắc • Biên giới • Điện Biên Phủ</span>
+                </button>
+                <button type="button" onclick="setChronology(2)" class="chrono-btn text-left p-4 sm:p-5 border-r border-borderStone transition-colors hover:bg-paperAlt text-ink">
+                    <span class="block font-mono text-xs text-crimson">1954 – 1975</span>
+                    <span class="block font-serif font-bold text-base sm:text-lg mt-1">Đại Thắng Mùa Xuân</span>
+                    <span class="block text-xs text-inkMuted mt-0.5">Trường Sơn • 1972 • 30/04/1975</span>
+                </button>
+                <button type="button" onclick="setChronology(3)" class="chrono-btn text-left p-4 sm:p-5 transition-colors hover:bg-paperAlt text-ink">
+                    <span class="block font-mono text-xs text-crimson">1989 – 2026</span>
+                    <span class="block font-serif font-bold text-base sm:text-lg mt-1">Quốc Phòng Toàn Dân</span>
+                    <span class="block text-xs text-inkMuted mt-0.5">82 năm QĐNDVN • Giữ gìn hòa bình</span>
+                </button>
+            </div>
+
+            <div id="chronologyContent" class="bg-white border border-borderStone p-6 sm:p-8 lg:p-10">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 02. TRIỂN LÃM TƯ LIỆU ẢNH ==================== -->
+    <section id="trien-lam-anh" class="py-16 md:py-20 border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="max-w-2xl">
+                    <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">02 / Triển Lãm Tư Liệu Ảnh</span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-2">
+                        Khoảnh Khắc Lịch Sử &amp; Đội Hình Hào Hùng
+                    </h2>
+                    <p class="text-inkMuted text-base mt-2.5">
+                        Ảnh tư liệu lịch sử và những khoảnh khắc tiêu biểu của Quân đội Nhân dân Việt Nam. Nhấn vào ảnh để phóng to.
+                    </p>
+                </div>
+                <div class="font-mono text-xs text-inkMuted border border-borderStone px-3.5 py-2 bg-paperWarm">
+                    06 HỒ SƠ TƯ LIỆU • CÓ DỰ PHÒNG AN TOÀN
+                </div>
+            </div>
+
+            <div id="archivalPhotoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 03. PHÒNG CHIẾU TƯ LIỆU ĐIỆN ẢNH ==================== -->
+    <section id="rap-youtube" class="py-16 md:py-20 border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="max-w-3xl">
+                    <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">03 / Phòng Chiếu Tư Liệu Điện Ảnh</span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-2">
+                        Thước Phim Tư Liệu Về Quân Đội Nhân Dân
+                    </h2>
+                    <p class="text-inkMuted text-base mt-2.5">
+                        Tuyển chọn phim tài liệu, phóng sự và những thước phim về nghi lễ, duyệt binh, quân nhạc của Quân đội Nhân dân Việt Nam. Bấm vào khung hình để xem.
+                    </p>
+                </div>
+                <div class="font-mono text-xs text-inkMuted border border-borderStone px-3.5 py-2 bg-paperWarm">
+                    14 THƯỚC PHIM TƯ LIỆU
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Màn hình chiếu YouTube (8 cột) -->
+                <div class="lg:col-span-8">
+                    <div id="ytPlayerBox" class="relative aspect-video w-full bg-black border border-borderStone shadow-lg overflow-hidden">
+                        <!-- Render bằng JavaScript -->
+                    </div>
+
+                    <div class="mt-4 p-5 bg-white border border-borderStone">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-crimson">
+                            <span id="ytSourceTag">KÊNH: ...</span>
+                            <span id="ytArchiveCode">HỒ SƠ TƯ LIỆU: ...</span>
+                        </div>
+                        <h3 id="ytTitle" class="font-serif font-bold text-xl sm:text-2xl text-ink mt-2">...</h3>
+                        <p id="ytDesc" class="text-inkMuted text-sm mt-2 leading-relaxed">...</p>
+                        <div class="mt-4 pt-4 border-t border-borderStone flex flex-wrap items-center justify-between gap-3">
+                            <a id="ytExternalLink" href="https://www.youtube.com/watch?v=2a8J3iELuUU" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-crimson hover:underline">
+                                Xem trên YouTube ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh mục tư liệu (4 cột) -->
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="font-mono text-xs uppercase tracking-wider text-inkMuted pb-2 border-b border-borderStone">
+                        Danh Mục Tư Liệu (14)
+                    </div>
+                    <div id="youtubePlaylist" class="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
+                        <!-- Render bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 04. QUÂN NHẠC & KÈN TRỐNG HÀNH KHÚC ==================== -->
+    <section id="phong-quan-nhac" class="py-16 md:py-20 border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">04 / Quân Nhạc &amp; Kèn Trống</span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-2">
+                    Những Khúc Quân Hành Đi Cùng Năm Tháng
+                </h2>
+                <p class="text-inkMuted text-base mt-2.5">
+                    Nghe lại những bản thu Quốc ca lịch sử, hoặc bấm <strong>“Kèn Trống Hành Khúc”</strong> để nghe nhịp kèn trống hành quân ngay trên trình duyệt.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Trình phát quân nhạc + Kèn trống + Lời ca (7 cột) -->
+                <div class="lg:col-span-7 bg-white border border-borderStone p-5 sm:p-6">
+                    <div class="relative aspect-video w-full lac-bg-dark border border-borderStone overflow-hidden mb-5">
+                        <div class="relative z-10 h-full flex flex-col justify-between p-5 text-white">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-brassLight">
+                                <span id="trackMeta">BẢN THU #01 • QUÂN NHẠC</span>
+                                <span class="uppercase tracking-wider">Quân Đội Nhân Dân Việt Nam</span>
+                            </div>
+
+                            <div class="my-auto">
+                                <h3 class="font-serif font-bold text-2xl text-white" id="trackTitle">Tiến Quân Ca</h3>
+                                <p class="text-xs text-stone-300 mt-1" id="trackAuthor">Sáng tác: Nhạc sĩ Văn Cao (1944)</p>
+                            </div>
+
+                            <div class="bg-black/80 border border-stone-700 p-3.5 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono text-[11px] text-stone-300" id="localAudioStatus">Quân nhạc:</span>
+                                    <button type="button" onclick="toggleInternalMarchAudio()" id="btnMarchAudio" class="px-3.5 py-1.5 bg-crimson hover:bg-crimsonDark text-white text-xs font-semibold transition-colors">
+                                        <span id="marchAudioLabel">▶ Kèn Trống Hành Khúc: Tắt</span>
+                                    </button>
+                                </div>
+                                <div id="localAudioPlayerWrap">
+                                    <!-- Thẻ <audio controls> được render bởi JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <span class="block font-mono text-[11px] uppercase tracking-wider text-inkMuted mb-2">Lời ca / tư liệu:</span>
+                        <div id="trackLyrics" class="p-4 bg-paper border border-borderStone/80 font-serif italic text-sm sm:text-base text-ink leading-relaxed max-h-48 overflow-y-auto">
+                            <!-- Render bằng JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách bản thu (5 cột) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="font-mono text-xs uppercase tracking-wider text-inkMuted pb-2 border-b border-borderStone">
+                        Danh Sách Bản Thu Quân Nhạc (04)
+                    </div>
+                    <div id="musicTrackList" class="space-y-3">
+                        <!-- Render bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 05. SỔ VÀNG TRI ÂN CHIẾN SĨ ==================== -->
+    <section id="so-tri-an" class="py-16 md:py-20 border-b border-borderStone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">05 / Sổ Vàng Tri Ân</span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-ink mt-2">
+                    Gửi Lời Chúc &amp; Tri Ân Tới Cán Bộ, Chiến Sĩ QĐNDVN
+                </h2>
+                <p class="text-inkMuted text-base mt-2.5">
+                    Ghi lại lời tri ân nhân kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026) và Ngày hội Quốc phòng toàn dân.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <form id="tributeForm" onsubmit="handleTributeSubmit(event)" class="lg:col-span-5 bg-white border border-borderStone p-6 space-y-4">
+                    <div>
+                        <label for="tributeName" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1.5">
+                            Họ và tên / Đơn vị *
+                        </label>
+                        <input id="tributeName" type="text" required placeholder="Ví dụ: Trần Minh Hoàng — TP. Hồ Chí Minh" class="w-full px-3.5 py-2.5 bg-paper border border-borderStone text-sm text-ink focus:outline-none focus:border-crimson">
+                    </div>
+                    <div>
+                        <label for="tributeRelation" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1.5">
+                            Đối tượng / Nhóm gửi
+                        </label>
+                        <select id="tributeRelation" class="w-full px-3.5 py-2.5 bg-paper border border-borderStone text-sm text-ink focus:outline-none focus:border-crimson">
+                            <option value="Công dân / Nhân dân">Công dân / Nhân dân</option>
+                            <option value="Cựu chiến binh">Cựu chiến binh</option>
+                            <option value="Thế hệ trẻ / Sinh viên">Thế hệ trẻ / Sinh viên</option>
+                            <option value="Gia đình quân nhân">Gia đình quân nhân</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="tributeMessage" class="block font-mono text-xs uppercase tracking-wider text-ink font-semibold mb-1.5">
+                            Lời chúc / Cảm nghĩ tri ân *
+                        </label>
+                        <textarea id="tributeMessage" rows="4" required placeholder="Kính chúc cán bộ, chiến sĩ Quân đội Nhân dân Việt Nam luôn mạnh khỏe, vững vàng tay súng, hoàn thành xuất sắc mọi nhiệm vụ..." class="w-full px-3.5 py-2.5 bg-paper border border-borderStone text-sm text-ink focus:outline-none focus:border-crimson"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-crimson hover:bg-crimsonDark text-white text-sm font-semibold uppercase tracking-wider transition-colors">
+                        Ghi Vào Sổ Tri Ân
+                    </button>
+                </form>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-borderStone">
+                        <span class="font-mono text-xs uppercase tracking-wider text-inkMuted">Các bút tích đã ghi nhận</span>
+                        <span id="tributeCountLabel" class="font-mono text-xs font-semibold text-crimson">03 lời tri ân</span>
+                    </div>
+                    <div id="tributeList" class="space-y-4">
+                        <!-- Render bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-ink text-stone-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <div class="font-serif font-bold text-lg text-white">
+                    Kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026)
+                </div>
+                <p class="text-xs text-stone-400 mt-1">
+                    Chào mừng Ngày hội Quốc phòng toàn dân • Phát huy truyền thống “Trung với Đảng, hiếu với dân, nhiệm vụ nào cũng hoàn thành”.
+                </p>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-mono">
+                <a href="#tong-quan" class="hover:text-brassLight transition-colors">Lên đầu trang ↑</a>
+                <span>•</span>
+                <a href="#phong-quan-nhac" class="hover:text-brassLight transition-colors">Quân nhạc</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PHÓNG TO ẢNH ==================== -->
+    <div id="photoLightbox" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onclick="closePhotoLightbox()">
+        <div class="bg-paper text-ink border border-borderStone max-w-4xl w-full p-4 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between gap-4 pb-3 border-b border-borderStone">
+                <span id="lbCode" class="font-mono text-xs text-crimson font-semibold uppercase"></span>
+                <button type="button" onclick="closePhotoLightbox()" class="px-3 py-1 bg-ink text-paper hover:bg-crimson text-xs font-mono">
+                    Đóng [ESC]
+                </button>
+            </div>
+            <div id="lbImageWrap" class="my-4 bg-archiveDark flex items-center justify-center max-h-[65vh] overflow-hidden border border-borderStone">
+                <!-- Render bằng JavaScript -->
+            </div>
+            <h3 id="lbTitle" class="font-serif font-bold text-xl text-ink"></h3>
+            <p id="lbDesc" class="text-sm text-inkMuted mt-1.5 leading-relaxed"></p>
+            <div class="mt-4 pt-3 border-t border-borderStone flex flex-wrap items-center justify-between gap-3">
+                <span id="lbSource" class="font-mono text-xs text-inkMuted"></span>
+                <a id="lbOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-crimson text-white hover:bg-crimsonDark text-xs font-semibold transition-colors">
+                    Mở ảnh gốc ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NÚT LÊN ĐẦU TRANG ==================== -->
+    <button type="button" id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-11 h-11 bg-ink text-paper border border-brass/60 font-mono text-base hover:bg-crimson transition-colors" aria-label="Lên đầu trang">
+        ↑
+    </button>
+
+    <!-- ==================== THÔNG BÁO TOAST ==================== -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-ink text-paper border border-brass px-4 py-3 text-xs font-mono shadow-lg max-w-sm">
+        <span id="toastText">Đã sao chép</span>
+    </div>
+
+    <script>
+        /* =====================================================================
+           TIỆN ÍCH AN TOÀN: ESCAPE HTML, TOAST, COPY CLIPBOARD, MENU MOBILE
+           ===================================================================== */
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const textEl = document.getElementById('toastText');
+            if (!banner || !textEl) return;
+            textEl.textContent = msg;
+            banner.classList.remove('hidden');
+            requestAnimationFrame(() => banner.classList.add('is-visible'));
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.remove('is-visible');
+                setTimeout(() => banner.classList.add('hidden'), 260);
+            }, 2400);
+        }
+
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobileNav');
+            if (nav) nav.classList.toggle('hidden');
+        }
+
+        /* =====================================================================
+           XỬ LÝ LỖI ẢNH AN TOÀN (KHÔNG ĐỂ VỠ ẢNH, KHÔNG GÂY VÒNG LẶP)
+           ===================================================================== */
+        function handleSafeImageError(imgEl, badgeText, titleText, subText) {
+            if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+            imgEl.dataset.fallbackApplied = '1';
+            imgEl.onerror = null;
+            imgEl.style.display = 'none';
+
+            const parent = imgEl.parentElement;
+            if (!parent) return;
+
+            const box = document.createElement('div');
+            box.className = 'archive-card-fallback';
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2 border-b border-borderStone pb-2">
+                    <span class="font-mono text-[10px] uppercase font-semibold text-crimson">${escapeHtml(badgeText || 'TƯ LIỆU LƯU TRỮ')}</span>
+                    <span class="font-mono text-[10px] text-inkMuted">HỒ SƠ 22/12</span>
+                </div>
+                <div class="my-auto py-2">
+                    <div class="font-serif font-bold text-base sm:text-lg text-ink leading-snug">${escapeHtml(titleText || 'Tư liệu Quân đội Nhân dân Việt Nam')}</div>
+                    <p class="text-xs text-inkMuted mt-1 leading-relaxed">${escapeHtml(subText || 'Ảnh tư liệu lưu trữ kỷ niệm 82 năm thành lập QĐNDVN.')}</p>
+                </div>
+                <div class="font-mono text-[10px] text-brass uppercase tracking-wider pt-2 border-t border-borderStone/80">
+                    Bản hiển thị lưu trữ an toàn
+                </div>
+            `;
+            parent.appendChild(box);
+        }
+
+        /* =====================================================================
+           01. BIÊN NIÊN SỬ LỊCH SỬ (1944 – 2026)
+           ===================================================================== */
+        const chronologyData = [
+            {
+                period: 'GIAI ĐOẠN I • 1944 – 1945',
+                title: 'Ra Đời Đội Việt Nam Tuyên Truyền Giải Phóng Quân & Tổng Khởi Nghĩa Tháng Tám',
+                image: 'giap-duyet-binh-1945.jpg',
+                caption: 'Đại tướng Võ Nguyên Giáp duyệt đội hình Quân Giải phóng tại Hà Nội, 1945.',
+                summary: 'Ngày 22/12/1944, thực hiện Chỉ thị của Lãnh tụ Hồ Chí Minh, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại khu rừng giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo (Nguyên Bình, Cao Bằng) gồm 34 chiến sĩ, do đồng chí Võ Nguyên Giáp chỉ huy. Chỉ sau hơn 8 tháng, lực lượng vũ trang cách mạng cùng toàn dân làm nên Cách mạng Tháng Tám năm 1945.',
+                highlights: [
+                    'Quán triệt phương châm “Chính trị trọng hơn quân sự”, “Tuyên truyền trọng hơn tác chiến”.',
+                    'Lập chiến công đầu tại Phai Khắt và Nà Ngần (25–26/12/1944).',
+                    'Góp phần quan trọng vào thắng lợi Tổng khởi nghĩa Tháng Tám năm 1945.'
+                ]
+            },
+            {
+                period: 'GIAI ĐOẠN II • 1946 – 1954',
+                title: 'Trường Kỳ Kháng Chiến Chống Thực Dân Pháp & Chiến Thắng Điện Biên Phủ',
+                image: 'dien-bien-phu-1954.jpg',
+                caption: 'Tư liệu Chiến thắng Điện Biên Phủ năm 1954.',
+                summary: 'Từ những đơn vị vệ quốc đoàn, bộ đội địa phương và dân quân du kích, Quân đội Nhân dân Việt Nam trưởng thành qua chiến thắng Việt Bắc Thu – Đông 1947, Chiến dịch Biên giới 1950 và đỉnh cao là Chiến dịch Điện Biên Phủ năm 1954, kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp.',
+                highlights: [
+                    '56 ngày đêm khoét núi, ngủ hầm, mưa dầm, cơm vắt với quyết tâm “đánh chắc tiến chắc”.',
+                    'Chiều 07/05/1954, lá cờ “Quyết chiến – Quyết thắng” tung bay trên nóc hầm tướng Đờ Cát.',
+                    'Mở ra bước ngoặt lịch sử cho sự nghiệp đấu tranh giải phóng dân tộc.'
+                ]
+            },
+            {
+                period: 'GIAI ĐOẠN III • 1954 – 1975',
+                title: 'Kháng Chiến Chống Mỹ Cứu Nước & Đại Thắng Mùa Xuân 1975',
+                image: 'xe-tang-390-1975.jpg',
+                caption: 'Xe tăng T-54 số hiệu 390 trưng bày tại Dinh Độc Lập, gắn với ngày 30/04/1975.',
+                summary: 'Trong cuộc kháng chiến chống Mỹ cứu nước, các quân chủng, binh chủng không ngừng lớn mạnh, làm nên Đồng Khởi 1960, “Điện Biên Phủ trên không” cuối năm 1972 và đỉnh cao là Chiến dịch Hồ Chí Minh lịch sử trưa 30/04/1975, giải phóng hoàn toàn miền Nam, thống nhất đất nước.',
+                highlights: [
+                    'Đường Trường Sơn – Đường Hồ Chí Minh chi viện chiến lược cho tiền tuyến miền Nam.',
+                    '12 ngày đêm cuối năm 1972 đập tan cuộc tập kích bằng máy bay B-52 trên bầu trời Hà Nội.',
+                    'Trưa 30/04/1975 hoàn thành sự nghiệp giải phóng miền Nam, non sông thu về một mối.'
+                ]
+            },
+            {
+                period: 'GIAI ĐOẠN IV • 1989 – 2026',
+                title: 'Xây Dựng Quân Đội Cách Mạng, Chính Quy, Tinh Nhuệ, Hiện Đại & Ngày Hội Quốc Phòng Toàn Dân',
+                image: 'https://i.ytimg.com/vi/SxWzyf4taho/hqdefault.jpg',
+                caption: 'Tư liệu duyệt binh, diễu hành và hoạt động quốc phòng toàn dân.',
+                summary: 'Từ năm 1989, ngày 22/12 hằng năm trở thành Ngày hội Quốc phòng toàn dân. Bước sang năm 2026 — kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam — toàn quân tiếp tục giữ vững bản chất cách mạng, bảo vệ vững chắc chủ quyền Tổ quốc, giúp dân phòng chống thiên tai và tham gia gìn giữ hòa bình Liên Hợp Quốc.',
+                highlights: [
+                    'Xây dựng thế trận quốc phòng toàn dân gắn với thế trận an ninh nhân dân vững chắc.',
+                    'Xung kích đi đầu trong tìm kiếm cứu nạn, khắc phục hậu quả thiên tai vì cuộc sống bình yên của Nhân dân.',
+                    'Tham gia lực lượng gìn giữ hòa bình quốc tế, lan tỏa hình ảnh người lính Việt Nam yêu chuộng hòa bình.'
+                ]
+            }
+        ];
+
+        function setChronology(index) {
+            const item = chronologyData[index] || chronologyData[0];
+            const buttons = document.querySelectorAll('.chrono-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'chrono-btn text-left p-4 sm:p-5 border-b lg:border-b-0 border-r border-borderStone transition-colors bg-ink text-paper';
+                    if (btn.children[0]) btn.children[0].className = 'block font-mono text-xs text-brassLight';
+                    if (btn.children[2]) btn.children[2].className = 'block text-xs opacity-80 mt-0.5';
+                } else {
+                    btn.className = 'chrono-btn text-left p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-borderStone transition-colors hover:bg-paperAlt text-ink';
+                    if (btn.children[0]) btn.children[0].className = 'block font-mono text-xs text-crimson';
+                    if (btn.children[2]) btn.children[2].className = 'block text-xs text-inkMuted mt-0.5';
+                }
+            });
+
+            const container = document.getElementById('chronologyContent');
+            if (!container) return;
+
+            const panelHtml = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5">
+                        <figure class="bg-paper p-3 border border-borderStone">
+                            <div class="photo-frame aspect-[4/3]">
+                                <img
+                                    src="${escapeHtml(item.image)}"
+                                    alt="${escapeHtml(item.title)}"
+                                    onerror="handleSafeImageError(this, '${escapeHtml(item.period)}', '${escapeHtml(item.title)}', '${escapeHtml(item.caption)}')"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <figcaption class="pt-2.5 text-xs text-inkMuted font-mono">
+                                ${escapeHtml(item.caption)}
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">${escapeHtml(item.period)}</div>
+                        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-ink leading-snug">${escapeHtml(item.title)}</h3>
+                        <p class="text-ink text-sm sm:text-base leading-relaxed">${escapeHtml(item.summary)}</p>
+                        <div class="pt-3 border-t border-borderStone">
+                            <span class="block font-mono text-xs uppercase tracking-wider text-inkMuted mb-2.5">Điểm nhấn lịch sử:</span>
+                            <ul class="space-y-2 text-sm text-ink">
+                                ${item.highlights.map(h => `
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="mt-1.5 w-1.5 h-1.5 bg-crimson flex-shrink-0"></span>
+                                        <span>${escapeHtml(h)}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            renderWithTransition(container, panelHtml);
+        }
+
+        /* =====================================================================
+           02. TRIỂN LÃM TƯ LIỆU ẢNH & LIGHTBOX
+           ===================================================================== */
+        const archivalPhotos = [
+            {
+                id: 0,
+                code: 'HỒ SƠ #01',
+                date: '1945',
+                title: 'Chủ tịch Hồ Chí Minh và Đại tướng Võ Nguyên Giáp',
+                desc: 'Hai nhà lãnh đạo đặt nền móng cho Quân đội Nhân dân Việt Nam: Chủ tịch Hồ Chí Minh - người sáng lập, giáo dục và rèn luyện; Đại tướng Võ Nguyên Giáp - người chỉ huy Đội Việt Nam Tuyên truyền Giải phóng quân năm 1944.',
+                source: 'Wikimedia Commons • Tư liệu lịch sử',
+                url: 'ho-chi-minh-giap-1945.jpg'
+            },
+            {
+                id: 1,
+                code: 'HỒ SƠ #02',
+                date: '07/05/1954',
+                title: 'Chiến thắng lịch sử Điện Biên Phủ năm 1954',
+                desc: 'Quân và dân ta làm nên chiến thắng Điện Biên Phủ “lừng lẫy năm châu, chấn động địa cầu”, kết thúc thắng lợi cuộc kháng chiến chống thực dân Pháp.',
+                source: 'Wikimedia Commons • Tư liệu lịch sử',
+                url: 'dien-bien-phu-1954.jpg'
+            },
+            {
+                id: 2,
+                code: 'HỒ SƠ #03',
+                date: '30/04/1975',
+                title: 'Đại thắng Mùa Xuân 1975 — Giải phóng miền Nam, thống nhất đất nước',
+                desc: 'Xe tăng T-54 số hiệu 390 - hiện vật tại Dinh Độc Lập, gắn với khoảnh khắc giải phóng Sài Gòn trưa 30/04/1975 trong Chiến dịch Hồ Chí Minh lịch sử.',
+                source: 'Wikimedia Commons • Tư liệu hiện vật',
+                url: 'xe-tang-390-1975.jpg'
+            },
+            {
+                id: 3,
+                code: 'HỒ SƠ #04',
+                date: 'DUYỆT BINH',
+                title: 'Đội hình duyệt binh, diễu hành trang nghiêm của lực lượng vũ trang',
+                desc: 'Những bước chân đều tăm tắp, trang nghiêm dưới quân kỳ quyết thắng thể hiện sức mạnh chính quy và kỷ luật của Quân đội Nhân dân Việt Nam.',
+                source: 'Tư liệu diễu binh',
+                url: 'https://i.ytimg.com/vi/SxWzyf4taho/hqdefault.jpg'
+            },
+            {
+                id: 4,
+                code: 'HỒ SƠ #05',
+                date: '22/12/1944',
+                title: 'Tư liệu Lễ diễu binh kỷ niệm Quốc khánh & Lực lượng vũ trang',
+                desc: 'Hồ sơ tư liệu duyệt binh, diễu hành trang trọng của các lực lượng vũ trang nhân dân.',
+                source: 'Tư liệu lễ kỷ niệm',
+                url: 'https://i.ytimg.com/vi/xIFaXyJyu2A/hqdefault.jpg'
+            },
+            {
+                id: 5,
+                code: 'HỒ SƠ #06',
+                date: 'QUÂN NHẠC',
+                title: 'Tiến bước dưới quân kỳ — Đoàn Nghi lễ Quân đội',
+                desc: 'Tư liệu nghi lễ quân nhạc và đội hình tiêu binh trang trọng trong các dịp lễ lớn của dân tộc.',
+                source: 'Tư liệu quân nhạc',
+                url: 'https://i.ytimg.com/vi/KOK34S1D8Bc/hqdefault.jpg'
+            }
+        ];
+
+        function renderPhotoExhibition() {
+            const grid = document.getElementById('archivalPhotoGrid');
+            if (!grid) return;
+
+            grid.innerHTML = archivalPhotos.map((p, idx) => `
+                <article class="bg-white border border-borderStone flex flex-col justify-between lift-card spotlight-card">
+                    <div>
+                        <div class="photo-frame aspect-[4/3] cursor-pointer" onclick="openPhotoLightbox(${idx})">
+                            <img
+                                src="${escapeHtml(p.url)}"
+                                alt="${escapeHtml(p.title)}"
+                                onerror="handleSafeImageError(this, '${escapeHtml(p.code)} • ${escapeHtml(p.date)}', '${escapeHtml(p.title)}', '${escapeHtml(p.desc)}')"
+                                class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
+                            >
+                        </div>
+                        <div class="p-5">
+                            <div class="font-mono text-[11px] text-crimson font-semibold">
+                                ${escapeHtml(p.code)} • ${escapeHtml(p.date)}
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-ink mt-1.5 leading-snug cursor-pointer hover:text-crimson" onclick="openPhotoLightbox(${idx})">
+                                ${escapeHtml(p.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-inkMuted mt-2 leading-relaxed">
+                                ${escapeHtml(p.desc)}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-paper border-t border-borderStone flex items-center justify-between text-xs">
+                        <button type="button" onclick="openPhotoLightbox(${idx})" class="font-semibold text-ink hover:text-crimson">
+                            Phóng to ảnh
+                        </button>
+                        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-medium">
+                            Mở ảnh ↗
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openPhotoLightbox(idx) {
+            const p = archivalPhotos[idx];
+            if (!p) return;
+            document.getElementById('lbCode').textContent = `${p.code} • ${p.date}`;
+            document.getElementById('lbImageWrap').innerHTML = `
+                <img
+                    src="${escapeHtml(p.url)}"
+                    alt="${escapeHtml(p.title)}"
+                    onerror="handleSafeImageError(this, '${escapeHtml(p.code)}', '${escapeHtml(p.title)}', '${escapeHtml(p.desc)}')"
+                    class="max-h-[62vh] w-auto object-contain"
+                >
+            `;
+            document.getElementById('lbTitle').textContent = p.title;
+            document.getElementById('lbDesc').textContent = p.desc;
+            document.getElementById('lbSource').textContent = p.source;
+            document.getElementById('lbOpenBtn').href = p.url;
+
+            const lb = document.getElementById('photoLightbox');
+            if (lb) {
+                lb.classList.remove('hidden');
+                requestAnimationFrame(() => lb.classList.add('is-open'));
+            }
+        }
+
+        let lightboxCloseTimer = null;
+        function closePhotoLightbox() {
+            const lb = document.getElementById('photoLightbox');
+            if (!lb || lb.classList.contains('hidden')) return;
+            lb.classList.remove('is-open');
+            clearTimeout(lightboxCloseTimer);
+            lightboxCloseTimer = setTimeout(() => lb.classList.add('hidden'), 280);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePhotoLightbox();
+        });
+
+        /* =====================================================================
+           03. PHÒNG CHIẾU TƯ LIỆU ĐIỆN ẢNH (YOUTUBE)
+           ===================================================================== */
+        const youtubeEmbedItems = [
+            {
+                id: 0,
+                code: 'YT-2212-1944',
+                videoId: '2a8J3iELuUU',
+                tag: '22/12 • TƯ LIỆU',
+                channel: 'BÁO QUÂN ĐỘI NHÂN DÂN',
+                title: 'Ngày này năm xưa 22-12-1944: Ngày thành lập Quân đội nhân dân Việt Nam',
+                desc: 'Phóng sự tư liệu của Báo Quân đội nhân dân tái hiện lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân tại khu rừng Trần Hưng Đạo (Cao Bằng) với 34 chiến sĩ đầu tiên.'
+            },
+            {
+                id: 1,
+                code: 'YT-LICHSU-2212',
+                videoId: '8n92eH_71M0',
+                tag: '22/12 • LỊCH SỬ',
+                channel: 'PHỐ NÚI TV',
+                title: 'Lịch sử hình thành & ý nghĩa Ngày thành lập Quân đội nhân dân Việt Nam 22/12',
+                desc: 'Video giải thích quá trình hình thành và ý nghĩa của Ngày thành lập QĐNDVN 22/12, hướng tới giáo dục truyền thống cho thế hệ trẻ.'
+            },
+            {
+                id: 2,
+                code: 'YT-LICHSU-02',
+                videoId: 'N_KXmqs2vIc',
+                tag: 'LỊCH SỬ',
+                channel: 'KIẾN THỨC & GIẢI TRÍ',
+                title: 'Lịch sử hình thành & phát triển của Quân đội nhân dân Việt Nam',
+                desc: 'Tóm tắt các giai đoạn hình thành, trưởng thành và phát triển của QĐNDVN từ Đội Việt Nam Tuyên truyền Giải phóng quân đến nay.'
+            },
+            {
+                id: 3,
+                code: 'YT-80NAM-VTV24',
+                videoId: 'Jz5W9DjEWBk',
+                tag: '80 NĂM • VTV24',
+                channel: 'VTV24',
+                title: '80 năm lịch sử vẻ vang của QĐND Việt Nam: Quân đội anh hùng của dân tộc anh hùng',
+                desc: 'Phóng sự của VTV24 nhìn lại 80 năm xây dựng, chiến đấu và trưởng thành của Quân đội nhân dân Việt Nam.'
+            },
+            {
+                id: 4,
+                code: 'YT-DBP-QPVN',
+                videoId: 'qvE5Zd9kHPY',
+                tag: 'ĐIỆN BIÊN PHỦ',
+                channel: 'QPVN - TRUYỀN HÌNH QUỐC PHÒNG VIỆT NAM',
+                title: 'Điện Biên Phủ 1954: 56 ngày đêm làm nên chiến thắng “chấn động địa cầu”',
+                desc: 'Phim tài liệu QPVN về 56 ngày đêm Chiến dịch Điện Biên Phủ (13/3 – 7/5/1954), đỉnh cao của cuộc kháng chiến chống thực dân Pháp.'
+            },
+            {
+                id: 5,
+                code: 'YT-DBP-02',
+                videoId: 'a6ucOeP11Gk',
+                tag: 'ĐIỆN BIÊN PHỦ',
+                channel: 'TRẠM CUỐI',
+                title: 'Chiến thắng Điện Biên Phủ! Cuộc vây hãm kinh điển nhất lịch sử chiến tranh hiện đại',
+                desc: 'Diễn giải chiến dịch Điện Biên Phủ như một cuộc vây hãm kinh điển, từ các trận đánh trên đồi A1 đến ngày tập đoàn cứ điểm thất thủ.'
+            },
+            {
+                id: 6,
+                code: 'YT-1954-MEDIA21',
+                videoId: '7B1p8ICdT8M',
+                tag: 'TƯ LIỆU • 1954',
+                channel: 'MEDIA21',
+                title: 'Việt Nam 1954 - Vinh quang và nước mắt | Phim tài liệu',
+                desc: 'Phim tài liệu về Việt Nam năm 1954: vì sao có cuộc quyết chiến Điện Biên Phủ, vì sao phải chấp nhận Hiệp định Geneva và đất nước bị chia cắt.'
+            },
+            {
+                id: 7,
+                code: 'YT-80NAM-TL',
+                videoId: 'MPpKnHcrw8o',
+                tag: 'TƯ LIỆU • 80 NĂM',
+                channel: 'CẤP NƯỚC TRUNG AN',
+                title: '[Tài liệu] Quân đội nhân dân Việt Nam - 80 năm vang vọng lời thề',
+                desc: 'Phim tài liệu kỷ niệm 80 năm QĐNDVN, nhìn lại các chặng đường từ Cách mạng Tháng Tám, Điện Biên Phủ đến Đại thắng mùa Xuân 1975.'
+            },
+            {
+                id: 8,
+                code: 'YT-LEKYNIEM-QPVN',
+                videoId: 'hEnTbxcZ0NQ',
+                tag: 'LỄ KỶ NIỆM • QPVN',
+                channel: 'QPVN - TRUYỀN HÌNH QUỐC PHÒNG VIỆT NAM',
+                title: 'Lễ kỷ niệm 80 năm Ngày thành lập Quân đội nhân dân Việt Nam',
+                desc: 'Ghi nhận lễ kỷ niệm 80 năm Ngày thành lập QĐNDVN và 35 năm Ngày hội Quốc phòng toàn dân, với chương trình nghệ thuật sử thi “80 năm dưới quân kỳ quyết thắng”.'
+            },
+            {
+                id: 9,
+                code: 'YT-DUYETBINH-QDND',
+                videoId: '7BDOizsydIE',
+                tag: 'DUYỆT BINH • QĐND',
+                channel: 'BÁO QUÂN ĐỘI NHÂN DÂN',
+                title: 'TRỰC TIẾP: Lễ diễu binh, diễu hành 80 năm Cách mạng Tháng Tám và Quốc khánh 2-9',
+                desc: 'Tường thuật trực tiếp Lễ diễu binh, diễu hành tại Quảng trường Ba Đình kỷ niệm 80 năm Cách mạng Tháng Tám và Quốc khánh 2/9.'
+            },
+            {
+                id: 10,
+                code: 'YT-DUYETBINH-A80',
+                videoId: 'XH--qEBZFRE',
+                tag: 'DUYỆT BINH • A80',
+                channel: 'CHUYỂN ĐỘNG 24H (VTV)',
+                title: 'Toàn cảnh Lễ diễu binh, diễu hành kỷ niệm 80 năm Quốc khánh 2/9 (A80)',
+                desc: 'Toàn cảnh lễ diễu binh, diễu hành A80 với các khối quân chủng, binh chủng và lực lượng vũ trang nhân dân.'
+            },
+            {
+                id: 11,
+                code: 'YT-QUANNHAC-01',
+                videoId: 'KOK34S1D8Bc',
+                tag: 'QUÂN NHẠC',
+                channel: 'VNMIG',
+                title: 'Tiến Bước Dưới Quân Kỳ - Đoàn nghi lễ Quân đội',
+                desc: 'Bản quân hành “Tiến Bước Dưới Quân Kỳ” do Đoàn nghi lễ Quân đội thể hiện.'
+            },
+            {
+                id: 12,
+                code: 'YT-QUANNHAC-02',
+                videoId: 'p_8dOWaKAVI',
+                tag: 'QUÂN NHẠC',
+                channel: 'NHẠC TRỮ TÌNH CHỌN LỌC',
+                title: 'Vì Nhân Dân Quên Mình - Tốp Ca Nam',
+                desc: 'Ca khúc “Vì Nhân Dân Quên Mình” - một trong những khúc quân hành gắn với hình ảnh Bộ đội Cụ Hồ.'
+            },
+            {
+                id: 13,
+                code: 'YT-QUANNHAC-03',
+                videoId: 'qwJEOvQQDBg',
+                tag: 'QUÂN NHẠC',
+                channel: 'HOA XUÂN CA',
+                title: 'Vì Nhân Dân Quên Mình - Ca khúc của những người lính Cụ Hồ',
+                desc: 'Bản hòa tấu và hợp ca “Vì Nhân Dân Quên Mình”.'
+            }
+        ];
+
+        let activeYoutubeIdx = 0;
+        let youtubeStageMode = 'poster'; // 'poster' | 'iframe'
+
+        function youtubeWatchUrl(v) {
+            return `https://www.youtube.com/watch?v=${v.videoId}`;
+        }
+
+        function youtubeEmbedUrl(v) {
+            return `https://www.youtube.com/embed/${v.videoId}?rel=0&autoplay=1`;
+        }
+
+        function renderYoutubeStage() {
+            const box = document.getElementById('ytPlayerBox');
+            if (!box) return;
+            const v = youtubeEmbedItems[activeYoutubeIdx] || youtubeEmbedItems[0];
+
+            if (youtubeStageMode === 'iframe') {
+                box.innerHTML = `
+                    <iframe
+                        src="${youtubeEmbedUrl(v)}"
+                        title="${escapeHtml(v.title)}"
+                        class="w-full h-full"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                    ></iframe>
+                `;
+            } else {
+                box.innerHTML = `
+                    <button type="button" onclick="playActiveYoutube()" class="group relative block w-full h-full text-left" aria-label="Phát video: ${escapeHtml(v.title)}">
+                        <img
+                            src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg"
+                            alt="${escapeHtml(v.title)}"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                        >
+                        <span class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/80 via-black/25 to-black/30">
+                            <span class="w-16 h-16 rounded-full bg-crimson text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-105 transition-transform">▶</span>
+                            <span class="px-5 text-center font-mono text-[11px] uppercase tracking-widest text-white/90">Bấm để xem tư liệu</span>
+                        </span>
+                    </button>
+                `;
+            }
+
+            const sourceTag = document.getElementById('ytSourceTag');
+            const archiveCode = document.getElementById('ytArchiveCode');
+            const titleEl = document.getElementById('ytTitle');
+            const descEl = document.getElementById('ytDesc');
+            const extLink = document.getElementById('ytExternalLink');
+
+            if (sourceTag) sourceTag.textContent = `KÊNH: ${v.channel}`;
+            if (archiveCode) archiveCode.textContent = `HỒ SƠ TƯ LIỆU: ${String(activeYoutubeIdx + 1).padStart(2, '0')}/${String(youtubeEmbedItems.length).padStart(2, '0')}`;
+            if (titleEl) titleEl.textContent = v.title;
+            if (descEl) descEl.textContent = v.desc;
+            if (extLink) extLink.href = youtubeWatchUrl(v);
+        }
+
+        function playActiveYoutube() {
+            const v = youtubeEmbedItems[activeYoutubeIdx] || youtubeEmbedItems[0];
+            if (window.location.protocol === 'file:') {
+                window.open(youtubeWatchUrl(v), '_blank', 'noopener');
+                return;
+            }
+            youtubeStageMode = 'iframe';
+            renderYoutubeStage();
+        }
+
+        function selectYoutubeVideo(idx) {
+            activeYoutubeIdx = idx;
+            if (window.location.protocol === 'file:') {
+                youtubeStageMode = 'poster';
+            } else {
+                youtubeStageMode = 'iframe';
+            }
+            renderYoutubeStage();
+            renderYoutubePlaylist();
+        }
+
+        function renderYoutubePlaylist() {
+            const list = document.getElementById('youtubePlaylist');
+            if (!list) return;
+
+            list.innerHTML = youtubeEmbedItems.map((v, idx) => `
+                <button type="button" onclick="selectYoutubeVideo(${idx})" class="w-full text-left p-3 border transition-colors flex gap-3 items-start lift-card spotlight-card ${idx === activeYoutubeIdx ? 'bg-white border-crimson shadow-sm' : 'bg-paper border-borderStone hover:border-ink'}">
+                    <div class="w-24 aspect-video bg-archiveDark flex-shrink-0 overflow-hidden border border-borderStone relative">
+                        <img
+                            src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg"
+                            alt="${escapeHtml(v.title)}"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-mono text-[10px] text-crimson truncate">${escapeHtml(v.tag)} • ${escapeHtml(v.channel)}</span>
+                        <h4 class="font-serif font-bold text-xs sm:text-sm text-ink line-clamp-2 mt-0.5 leading-snug">${escapeHtml(v.title)}</h4>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        /* =====================================================================
+           04. QUÂN NHẠC (BẢN THU QUỐC CA) + KÈN TRỐNG HÀNH KHÚC NỘI BỘ
+           ===================================================================== */
+        const localAudioTracks = [
+            {
+                id: 0,
+                meta: 'BẢN THU #01 • QUÂN NHẠC',
+                title: 'Tiến Quân Ca',
+                author: 'Sáng tác: Nhạc sĩ Văn Cao (1944)',
+                localAudio: 'tien-quan-ca-quan-doi.ogg',
+                audioType: 'audio/ogg',
+                lyrics: `Bản thu Quốc ca do dàn nhạc Quân đội Nhân dân Việt Nam thể hiện.<br>
+                         Nguồn tư liệu: Wikimedia Commons.`
+            },
+            {
+                id: 1,
+                meta: 'BẢN THU #02 • TƯ LIỆU 1946',
+                title: 'Tiến Quân Ca — Bản Thu 1946',
+                author: 'Sáng tác: Nhạc sĩ Văn Cao (1944)',
+                localAudio: 'tien-quan-ca-1946.ogg',
+                audioType: 'audio/ogg',
+                lyrics: `Bản thu từ đĩa than năm 1946, lưu giữ qua tư liệu âm thanh lịch sử.<br>
+                         Nguồn tư liệu: Wikimedia Commons.`
+            },
+            {
+                id: 2,
+                meta: 'BẢN THU #03 • ĐỒNG CA',
+                title: 'Tiến Quân Ca — Bản Đồng Ca',
+                author: 'Sáng tác: Nhạc sĩ Văn Cao (1944)',
+                localAudio: 'tien-quan-ca-dong-ca.ogg',
+                audioType: 'audio/ogg',
+                lyrics: `Bản đồng ca của Quốc ca Việt Nam.<br>
+                         Nguồn tư liệu: Wikimedia Commons.`
+            },
+            {
+                id: 3,
+                meta: 'BẢN THU #04 • QUỐC CA',
+                title: 'Quốc Ca Việt Nam',
+                author: 'Sáng tác: Nhạc sĩ Văn Cao (1944)',
+                localAudio: 'quoc-ca-viet-nam.ogg',
+                audioType: 'audio/ogg',
+                lyrics: `Bản thu Quốc ca Việt Nam.<br>
+                         Nguồn tư liệu: Wikimedia Commons.`
+            }
+        ];
+
+        let activeTrackIdx = 0;
+
+        function selectMusicTrack(idx) {
+            activeTrackIdx = idx;
+            const t = localAudioTracks[idx] || localAudioTracks[0];
+
+            document.getElementById('trackMeta').textContent = t.meta;
+            document.getElementById('trackTitle').textContent = t.title;
+            document.getElementById('trackAuthor').textContent = t.author;
+            document.getElementById('trackLyrics').innerHTML = t.lyrics;
+
+            const wrap = document.getElementById('localAudioPlayerWrap');
+            const audioStatus = document.getElementById('localAudioStatus');
+            if (wrap) {
+                wrap.innerHTML = `
+                    <audio id="mainLocalAudioEl" controls preload="metadata" class="w-full h-9">
+                        <source src="${escapeHtml(t.localAudio)}" type="${escapeHtml(t.audioType || 'audio/ogg')}">
+                        Trình duyệt không hỗ trợ thẻ audio HTML5.
+                    </audio>
+                `;
+                const audEl = document.getElementById('mainLocalAudioEl');
+                if (audioStatus) {
+                    audioStatus.textContent = 'Bấm nút phát để nghe bản thu.';
+                }
+                if (audEl) {
+                    audEl.addEventListener('loadedmetadata', () => {
+                        if (audioStatus) audioStatus.textContent = '✓ Bản thu đã sẵn sàng.';
+                    });
+                    audEl.addEventListener('error', () => {
+                        if (audioStatus) audioStatus.textContent = 'Không tải được bản thu này.';
+                    });
+                }
+            }
+
+            renderMusicTrackList();
+        }
+
+        function renderMusicTrackList() {
+            const list = document.getElementById('musicTrackList');
+            if (!list) return;
+
+            list.innerHTML = localAudioTracks.map((t, idx) => `
+                <div class="p-4 border transition-colors lift-card spotlight-card ${idx === activeTrackIdx ? 'bg-ink text-paper border-ink' : 'bg-white text-ink border-borderStone hover:border-ink'}">
+                    <button type="button" onclick="selectMusicTrack(${idx})" class="w-full text-left flex items-start justify-between gap-3">
+                        <div>
+                            <span class="block font-mono text-[10px] ${idx === activeTrackIdx ? 'text-brassLight' : 'text-crimson'}">${escapeHtml(t.meta)}</span>
+                            <h4 class="font-serif font-bold text-base mt-1">${escapeHtml(t.title)}</h4>
+                            <span class="block text-xs ${idx === activeTrackIdx ? 'text-stone-300' : 'text-inkMuted'} mt-0.5">${escapeHtml(t.author)}</span>
+                        </div>
+                        <span class="font-mono text-xs px-2 py-1 border ${idx === activeTrackIdx ? 'border-stone-600 text-brassLight' : 'border-borderStone text-inkMuted'}">0${idx + 1}</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        /* Bộ tổng hợp kèn trống hành khúc nội bộ (Web Audio API) — hoạt động độc lập 100% */
+        let audioCtx = null;
+        let marchTimer = null;
+        let marchBeatStep = 0;
+        let marchPlaying = false;
+
+        const marchScale = [392.0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0, 523.25, 659.25, 783.99, 659.25, 587.33];
+
+        function toggleInternalMarchAudio() {
+            const labelEl = document.getElementById('marchAudioLabel');
+            if (marchPlaying) {
+                marchPlaying = false;
+                clearInterval(marchTimer);
+                marchTimer = null;
+                if (labelEl) labelEl.textContent = '▶ Kèn Trống Hành Khúc Nội Bộ: Tắt';
+                showToast('Đã dừng kèn trống hành khúc nội bộ');
+                return;
+            }
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) {
+                    showToast('Trình duyệt không hỗ trợ Web Audio API');
+                    return;
+                }
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+
+                marchPlaying = true;
+                marchBeatStep = 0;
+                if (labelEl) labelEl.textContent = '■ Kèn Trống Hành Khúc Nội Bộ: Đang phát';
+                showToast('Đang phát nhịp kèn trống hành khúc nội bộ');
+
+                const playStep = () => {
+                    if (!marchPlaying || !audioCtx) return;
+                    const now = audioCtx.currentTime;
+
+                    // Nhịp trống trầm đều bước hành quân
+                    const drumOsc = audioCtx.createOscillator();
+                    const drumGain = audioCtx.createGain();
+                    drumOsc.type = 'sine';
+                    drumOsc.frequency.setValueAtTime(marchBeatStep % 2 === 0 ? 110 : 88, now);
+                    drumOsc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                    drumGain.gain.setValueAtTime(0.18, now);
+                    drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    drumOsc.connect(drumGain);
+                    drumGain.connect(audioCtx.destination);
+                    drumOsc.start(now);
+                    drumOsc.stop(now + 0.16);
+
+                    // Tiếng kèn đồng tiết tấu hành khúc
+                    const noteFreq = marchScale[marchBeatStep % marchScale.length];
+                    const hornOsc = audioCtx.createOscillator();
+                    const hornGain = audioCtx.createGain();
+                    hornOsc.type = 'triangle';
+                    hornOsc.frequency.setValueAtTime(noteFreq, now);
+                    hornGain.gain.setValueAtTime(0.06, now);
+                    hornGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    hornOsc.connect(hornGain);
+                    hornGain.connect(audioCtx.destination);
+                    hornOsc.start(now);
+                    hornOsc.stop(now + 0.29);
+
+                    marchBeatStep++;
+                };
+
+                playStep();
+                marchTimer = setInterval(playStep, 380);
+            } catch (err) {
+                marchPlaying = false;
+                if (labelEl) labelEl.textContent = '▶ Kèn Trống Hành Khúc Nội Bộ: Tắt';
+                showToast('Không thể khởi tạo âm thanh nội bộ');
+            }
+        }
+
+        /* =====================================================================
+           05. SỔ VÀNG TRI ÂN (LƯU AN TOÀN TRONG LOCALSTORAGE)
+           ===================================================================== */
+        const TRIBUTE_STORAGE_KEY = 'qdndvn_82_tributes_v1';
+        const defaultTributes = [
+            {
+                id: 1,
+                name: 'Nguyễn Văn Hùng — Cựu chiến binh',
+                relation: 'Cựu chiến binh',
+                message: 'Tự hào truyền thống 82 năm Quân đội Nhân dân Việt Nam anh hùng. Chúc thế hệ cán bộ, chiến sĩ hôm nay tiếp tục vững bước dưới quân kỳ quyết thắng.',
+                time: '22/12 • Bút tích lưu niệm',
+                hearts: 24
+            },
+            {
+                id: 2,
+                name: 'Lê Thảo Vy — Sinh viên',
+                relation: 'Thế hệ trẻ / Sinh viên',
+                message: 'Thế hệ trẻ luôn biết ơn sự hy sinh và cống hiến thầm lặng của các thế hệ bộ đội Cụ Hồ vì độc lập, chủ quyền và bình yên của đất nước.',
+                time: '22/12 • Bút tích lưu niệm',
+                hearts: 18
+            },
+            {
+                id: 3,
+                name: 'Phạm Quốc Bảo — Gia đình quân nhân',
+                relation: 'Gia đình quân nhân',
+                message: 'Chúc toàn thể lực lượng vũ trang nhân dân mạnh khỏe, hoàn thành xuất sắc mọi nhiệm vụ bảo vệ Tổ quốc và giúp đỡ nhân dân.',
+                time: '22/12 • Bút tích lưu niệm',
+                hearts: 15
+            }
+        ];
+
+        function loadTributes() {
+            let items = defaultTributes;
+            try {
+                const raw = localStorage.getItem(TRIBUTE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        items = parsed;
+                    }
+                }
+            } catch (err) {
+                items = defaultTributes;
+            }
+            renderTributes(items);
+        }
+
+        function saveTributes(items) {
+            try {
+                localStorage.setItem(TRIBUTE_STORAGE_KEY, JSON.stringify(items));
+            } catch (err) {
+                // Bỏ qua nếu trình duyệt chặn localStorage
+            }
+        }
+
+        function getCurrentTributes() {
+            try {
+                const raw = localStorage.getItem(TRIBUTE_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (err) {}
+            return defaultTributes.slice();
+        }
+
+        function handleTributeSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('tributeName');
+            const relInput = document.getElementById('tributeRelation');
+            const msgInput = document.getElementById('tributeMessage');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const relation = relInput ? relInput.value : 'Công dân / Nhân dân';
+            const message = msgInput ? msgInput.value.trim() : '';
+
+            if (!name || !message) {
+                showToast('Vui lòng nhập đầy đủ họ tên và lời tri ân');
+                return;
+            }
+
+            const current = getCurrentTributes();
+            current.unshift({
+                id: Date.now(),
+                name,
+                relation,
+                message,
+                time: 'Vừa gửi • Kỷ niệm 22/12',
+                hearts: 1
+            });
+
+            saveTributes(current);
+            renderTributes(current);
+
+            if (nameInput) nameInput.value = '';
+            if (msgInput) msgInput.value = '';
+            showToast('Đã ghi lời tri ân vào sổ lưu niệm');
+        }
+
+        function upvoteTribute(id) {
+            const current = getCurrentTributes();
+            const updated = current.map(item => item.id === id ? { ...item, hearts: (item.hearts || 0) + 1 } : item);
+            saveTributes(updated);
+            renderTributes(updated);
+        }
+
+        function renderTributes(items) {
+            const listEl = document.getElementById('tributeList');
+            const countEl = document.getElementById('tributeCountLabel');
+            if (countEl) {
+                const n = items.length;
+                countEl.textContent = `${n < 10 ? '0' + n : n} lời tri ân`;
+            }
+            if (!listEl) return;
+
+            listEl.innerHTML = items.map(item => `
+                <article class="bg-white border border-borderStone p-5 lift-card spotlight-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-borderStone/70">
+                        <div>
+                            <span class="font-serif font-bold text-base text-ink">${escapeHtml(item.name)}</span>
+                            <span class="ml-2 px-2 py-0.5 bg-paperAlt border border-borderStone font-mono text-[10px] text-crimson">${escapeHtml(item.relation)}</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-inkMuted">${escapeHtml(item.time)}</span>
+                    </div>
+                    <p class="text-sm text-ink mt-3 leading-relaxed">${escapeHtml(item.message)}</p>
+                    <div class="mt-3 pt-2 flex justify-end">
+                        <button type="button" onclick="upvoteTribute(${Number(item.id)})" class="px-3 py-1 bg-paper hover:bg-crimson hover:text-white border border-borderStone text-xs font-mono transition-colors">
+                            ♥ Tri ân (${Number(item.hearts || 0)})
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* =====================================================================
+           NÂNG CẤP TRẢI NGHIỆM: CHUYỂN ĐỘNG, TIẾN TRÌNH ĐỌC, SPOTLIGHT
+           ===================================================================== */
+        function prefersReducedMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function initHeroEntrance() {
+            if (prefersReducedMotion()) return;
+            const items = document.querySelectorAll('#tong-quan .space-y-6 > *');
+            items.forEach((el, i) => {
+                el.classList.add('hero-enter');
+                el.style.setProperty('--enter-delay', `${120 + i * 90}ms`);
+            });
+            const fig = document.querySelector('#tong-quan figure');
+            if (fig) {
+                fig.classList.add('hero-enter');
+                fig.style.setProperty('--enter-delay', '260ms');
+            }
+        }
+
+        function initScrollReveal() {
+            if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+            const groups = [
+                '#lich-su .chrono-btn',
+                '#chronologyContent',
+                '#archivalPhotoGrid article',
+                '#ytPlayerBox',
+                '#youtubePlaylist button',
+                '#musicTrackList > div',
+                '#tributeList article',
+                'section h2'
+            ];
+
+            groups.forEach(selector => {
+                document.querySelectorAll(selector).forEach((el, i) => {
+                    if (el.classList.contains('reveal')) return;
+                    el.classList.add('reveal');
+                    el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 70}ms`);
+                    observer.observe(el);
+                });
+            });
+        }
+
+        function initReadingProgress() {
+            const header = document.getElementById('topHeader');
+            const bar = document.getElementById('readProgress');
+            const backTop = document.getElementById('backToTop');
+            let ticking = false;
+
+            const update = () => {
+                const y = window.scrollY || document.documentElement.scrollTop || 0;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+                if (header) header.classList.toggle('is-scrolled', y > 12);
+                if (backTop) backTop.classList.toggle('is-visible', y > 640);
+                ticking = false;
+            };
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        }
+
+        function initSpotlight() {
+            if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+            document.addEventListener('pointermove', (e) => {
+                const card = e.target.closest ? e.target.closest('.spotlight-card') : null;
+                if (!card) return;
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            }, { passive: true });
+        }
+
+        function initButtonMotion() {
+            if (prefersReducedMotion()) return;
+            document.querySelectorAll('#tong-quan a[href^="#"], #tributeForm button[type="submit"], #btnMarchAudio, #backToTop').forEach(el => el.classList.add('btn-motion'));
+        }
+
+        function renderWithTransition(container, html) {
+            if (document.startViewTransition && !prefersReducedMotion()) {
+                container.style.viewTransitionName = 'chrono-panel';
+                container.classList.add('vt-active');
+                const transition = document.startViewTransition(() => {
+                    container.innerHTML = html;
+                });
+                const finish = () => {
+                    container.style.viewTransitionName = '';
+                    container.classList.remove('vt-active');
+                };
+                transition.finished.then(finish, finish);
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function initChapterNav() {
+            const nav = document.getElementById('chapterNav');
+            if (!nav) return;
+
+            const chapters = [
+                { id: 'tong-quan', label: 'Mở đầu' },
+                { id: 'lich-su', label: 'Biên niên sử' },
+                { id: 'trien-lam-anh', label: 'Tư liệu ảnh' },
+                { id: 'rap-youtube', label: 'Phòng chiếu' },
+                { id: 'phong-quan-nhac', label: 'Quân nhạc' },
+                { id: 'so-tri-an', label: 'Sổ tri ân' }
+            ].filter(c => document.getElementById(c.id));
+
+            nav.innerHTML = chapters.map(c => `
+                <button type="button" class="chapter-dot" data-target="${c.id}" data-label="${c.label}" aria-label="Tới mục ${c.label}"></button>
+            `).join('');
+
+            nav.querySelectorAll('.chapter-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    document.getElementById(dot.dataset.target)?.scrollIntoView({
+                        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+
+            if (!('IntersectionObserver' in window)) return;
+            const dots = Array.from(nav.querySelectorAll('.chapter-dot'));
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    dots.forEach(d => d.classList.toggle('is-active', d.dataset.target === entry.target.id));
+                });
+            }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+            chapters.forEach(c => observer.observe(document.getElementById(c.id)));
+        }
+
+        function initTiltCards() {
+            if (prefersReducedMotion() || (window.matchMedia && window.matchMedia('(hover: none)').matches)) return;
+            const maxTilt = 5;
+            document.querySelectorAll('#archivalPhotoGrid article').forEach(card => {
+                card.classList.add('tilt-card');
+                card.addEventListener('pointermove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width - 0.5;
+                    const py = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-4px)`;
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        function initMagneticButtons() {
+            if (prefersReducedMotion() || (window.matchMedia && window.matchMedia('(hover: none)').matches)) return;
+            document.querySelectorAll('#tong-quan a[href^="#"], #tributeForm button[type="submit"], #topHeader nav a:last-child').forEach(el => {
+                el.classList.add('magnetic');
+                el.addEventListener('pointermove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.14));
+                    const dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.14));
+                    el.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+                });
+                el.addEventListener('pointerleave', () => {
+                    el.style.transform = '';
+                });
+            });
+        }
+
+        function initCounters() {
+            const counters = document.querySelectorAll('[data-counter]');
+            if (!counters.length) return;
+            if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+            const animate = (el) => {
+                const target = Number(el.dataset.counter) || 0;
+                const duration = 1100;
+                const start = performance.now();
+                const tick = (now) => {
+                    const p = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = String(Math.round(target * eased));
+                    if (p < 1) requestAnimationFrame(tick);
+                    else el.textContent = String(target);
+                };
+                requestAnimationFrame(tick);
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animate(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.6 });
+            counters.forEach(c => observer.observe(c));
+        }
+
+        /* =====================================================================
+           KHỞI TẠO AN TOÀN KHI TẢI TRANG
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                setChronology(0);
+                renderPhotoExhibition();
+                renderYoutubeStage();
+                renderYoutubePlaylist();
+                selectMusicTrack(0);
+                loadTributes();
+                initHeroEntrance();
+                initScrollReveal();
+                initReadingProgress();
+                initSpotlight();
+                initButtonMotion();
+                initChapterNav();
+                initTiltCards();
+                initMagneticButtons();
+                initCounters();
+            } catch (err) {
+                // Đảm bảo trang vẫn hiển thị ổn định nếu có lỗi thành phần phụ
+            }
+        });
+    </script>
+</body>
+</html>
